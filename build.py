@@ -304,7 +304,10 @@ The rating barely moves in that time. The early warning is the traffic, not the 
     ch4 = member_chapter("ayham", "Ayham", "Can a closure be predicted in advance, and what should owners and lenders do?")
 
     tl = tableau_link()
-    tableau = (f'<iframe class="tableau" src="{tl}?:embed=y&:showVizHome=no&:toolbar=no" title="Restaurant Failure Atlas (Tableau Public)" loading="lazy"></iframe>'
+    # the profile address (…/app/profile/<user>/viz/<workbook>/<sheet>) cannot be put in a frame; the /views/ address can
+    m = re.search(r"/viz/([^/?#]+)/([^/?#]+)", tl or "")
+    embed = f"https://public.tableau.com/views/{m.group(1)}/{m.group(2)}" if m else tl
+    tableau = (f'<iframe class="tableau" src="{embed}?:embed=y&:showVizHome=no&:toolbar=no" title="Restaurant Failure Atlas (Tableau Public)" loading="lazy"></iframe>'
                f'<p class="note"><a href="{tl}">Open the dashboard on Tableau Public</a></p>'
                if tl else '<p class="pending">The interactive dashboard "Restaurant Failure Atlas" (Tableau Public) will be embedded here once it is published.</p>')
 

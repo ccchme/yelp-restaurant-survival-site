@@ -33,22 +33,20 @@ then open http://localhost:8765.
 
 The website is public and the Yelp data may not be redistributed. `site/` contains **aggregated results only**: percentages, counts per group, counts per 1 km hexagon. No restaurant-level file (for example `outputs/chen/tableau_restaurants.csv`) may be copied here. `build.py` only reads the small result tables.
 
-## Publish (about 5 minutes, done by Chen)
+## Published
 
-GitHub Pages on a *private* repository needs a paid plan, so the site goes into a small **public** repository that contains only this folder.
+**Live at https://ccchme.github.io/yelp-restaurant-survival-site/** (since 2026-12-02; this is the address inside the QR code `figures/chen/11_qr_website.png`).
 
-1. Create the public repository and push the folder (from the project root):
+GitHub Pages on a *private* repository needs a paid plan, so the site lives in a small **public** repository that contains only a copy of this folder: https://github.com/ccchme/yelp-restaurant-survival-site (Pages: branch `main`, folder `/`).
+
+To update the published site after a rebuild (from the project root):
 
 ```bash
-gh repo create yelp-restaurant-survival-site --public --description "Why restaurants fail: a data story (university project)"
+python site/build.py
 ```
 
 ```bash
-rm -rf /tmp/site-publish && cp -R site /tmp/site-publish && cd /tmp/site-publish && git init -b main && git add . && git commit -m "Publish the data story" && git remote add origin https://github.com/ccchme/yelp-restaurant-survival-site.git && git push -u origin main
+rm -rf /tmp/site-publish && git clone -q https://github.com/ccchme/yelp-restaurant-survival-site.git /tmp/site-publish && cp -R site/. /tmp/site-publish/ && cd /tmp/site-publish && git add . && git commit -m "Update the data story" && git push
 ```
 
-2. On github.com open the new repository → **Settings → Pages** → *Source*: **Deploy from a branch** → *Branch*: **main**, folder **/ (root)** → **Save**.
-3. Wait about a minute. The site is at **https://ccchme.github.io/yelp-restaurant-survival-site/** (this is the address inside the QR code `figures/chen/11_qr_website.png`; if the account or repository name is different, the QR code must be made again).
-4. Send the address to Ayham for the main `README.md` and the final deck.
-
-To update the published site later: run `python site/build.py`, then repeat the second command of step 1 with `git push -f` in place of `git push -u` (the public repository holds only generated files, so overwriting it is fine).
+The new version is online about a minute later.
